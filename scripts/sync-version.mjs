@@ -179,7 +179,7 @@ if (statsChanged) {
 }
 
 // ---------------------------------------------------------------------------
-// HTML / JS version + count references
+// HTML version + count references
 // ---------------------------------------------------------------------------
 const countByStatKey = {
   version: `v${version}`,
@@ -202,69 +202,12 @@ function syncStatElements(content) {
   return updated;
 }
 
-/**
- * Meta tags and social-card copy cannot carry a `data-stat` element, so the
- * capability counts embedded in that prose are rewritten by pattern instead.
- */
-function syncProseCounts(content) {
-  let updated = content;
-  const prose = [
-    [counts.prompts, /\b\d+ specialized prompts\b/g, (n) => `${n} specialized prompts`],
-    [counts.prompts, /\b\d+ role prompts\b/g, (n) => `${n} role prompts`],
-    [counts.skills, /\b\d+ skills\b/g, (n) => `${n} skills`],
-    [counts.mcpServers, /\b\d+ MCP servers\b/g, (n) => `${n} MCP servers`]
-  ];
-  for (const [value, pattern, render] of prose) {
-    if (value === null) continue;
-    updated = updated.replace(pattern, render(value));
-  }
-  return updated;
-}
-
-const indexPath = join(ROOT, 'index.html');
-const indexHtml = readFileSync(indexPath, 'utf8');
-const versionMatch = indexHtml.match(/v(\d+\.\d+\.\d+)/);
-const currentVersion = versionMatch ? versionMatch[1] : null;
-
-if (!currentVersion) {
-  console.error(`ERROR: Could not detect current website version in ${indexPath}`);
-  process.exit(1);
-}
-
-if (currentVersion === version) {
-  console.log(`Website version already up-to-date: v${version}`);
-} else {
-  console.log(`Updating version: v${currentVersion} -> v${version}`);
-}
-
-const prefixedVersionRegex = new RegExp(`v${currentVersion.replace(/\./g, '\\.')}`, 'g');
-const bareVersionRegex = new RegExp(currentVersion.replace(/\./g, '\\.'), 'g');
-
-for (const file of ['index.html', 'docs.html', 'js/config.js']) {
+for (const file of ['index.html', 'docs.html']) {
   const filePath = join(ROOT, file);
   if (!existsSync(filePath)) continue;
 
   const original = readFileSync(filePath, 'utf8');
-  let content = original;
-
-  if (currentVersion !== version) {
-    content = content.replace(prefixedVersionRegex, `v${version}`);
-    if (content.includes(`"${currentVersion}"`) || content.includes(`'${currentVersion}'`)) {
-      content = content.replace(bareVersionRegex, version);
-    }
-  }
-
-  content = syncProseCounts(syncStatElements(content));
-
-  if (file === 'docs.html') {
-    content = content
-      .replace(
-        /(<span class="sidebar-brand__version"[^>]*>)v\d+\.\d+\.\d+(<\/span>)/,
-        `$1v${version}$2`
-      )
-      .replace(/(Oh My Codex )v\d+\.\d+\.\d+( Documentation)/, `$1v${version}$2`);
-  }
-
+  const content = syncStatElements(original);
   if (content !== original) {
     writeFileSync(filePath, content);
     console.log(`Updated ${filePath}`);
