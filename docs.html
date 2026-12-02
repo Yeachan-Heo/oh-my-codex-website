@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Oh My Codex v0.22.34 Documentation - duplicate Team wake de-duplication, a 5000-line detached scrollback clamp, and composer drift triage for Codex CLI">
+  <meta name="description" content="Oh My Codex documentation for setup, Team workflows, and CLI commands.">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yeachan-heo.github.io/oh-my-codex-website/docs.html">
   <meta property="og:title" content="Documentation | Oh My Codex">
-  <meta property="og:description" content="Complete documentation for oh-my-codex v0.22.34 - duplicate Team wakes retired instead of re-woken, the detached leader scrollback clamp raised to 5000 lines, and composer drift triage.">
+  <meta property="og:description" content="Oh My Codex documentation for setup, Team workflows, and CLI commands.">
   <meta property="og:image" content="https://yeachan-heo.github.io/oh-my-codex-website/social-preview.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Documentation | Oh My Codex">
-  <meta name="twitter:description" content="v0.22.34 is live: duplicate Team wakes eliminated, the detached leader tmux scrollback clamp raised from 500 to 5000 lines, and composer drift triage documented.">
+  <meta name="twitter:description" content="Oh My Codex documentation for setup, Team workflows, and CLI commands.">
   <meta name="twitter:image" content="https://yeachan-heo.github.io/oh-my-codex-website/social-preview.png">
 
   <title>Documentation | Oh My Codex</title>
@@ -770,7 +770,7 @@
       <a href="index.html" class="sidebar-brand">
         <div class="sidebar-brand__icon">OMX</div>
         <span class="sidebar-brand__text">Oh My Codex</span>
-        <span class="sidebar-brand__version" data-stat="version">v0.22.34</span>
+        <span class="sidebar-brand__version" data-stat="version">v0.22.35</span>
       </a>
 
       <div class="sidebar-search">
@@ -882,13 +882,7 @@
           <div class="docs-hero tilt-3d-polish">
             <div class="docs-hero__inner">
               <div>
-                <p class="docs-hero__lede">v0.22.34 is a reliability patch: Team no longer re-wakes on already-terminal projections (they are retired instead), and the detached leader tmux scrollback clamp rose from 500 to 5000 lines so long assistant responses are no longer discarded.</p>
-                <div class="docs-hero__chips">
-                  <span class="docs-hero__chip"><strong>Team</strong> wake de-dup</span>
-                  <span class="docs-hero__chip"><strong>5000-line</strong> scrollback</span>
-                  <span class="docs-hero__chip"><strong>Composer</strong> drift triage</span>
-                  <span class="docs-hero__chip"><strong>Patch</strong> release</span>
-                </div>
+                <p class="docs-hero__lede">Start with installation and setup, then use this guide to find the CLI commands and workflows you need.</p>
               </div>
 
               <aside class="docs-command-panel tilt-3d-polish">
@@ -919,8 +913,8 @@ omx update         # check npm and refresh setup</code></pre>
               <p>State, memory, code intelligence, trace visibility, wiki, and the Hermes coordination bridge wired into one operator surface.</p>
             </div>
             <div class="card tilt-3d-polish">
-              <h3 style="margin-top:0" class="tilt-3d-child"><span data-stat="version">v0.22.34</span> Highlights</h3>
-              <p>Duplicate Team wakes eliminated by retiring terminal projections, and the detached leader tmux scrollback clamp raised from 500 to 5000 lines so long assistant responses survive.</p>
+              <h3 style="margin-top:0" class="tilt-3d-child">Release notes</h3>
+              <p>See the <a href="https://github.com/Yeachan-Heo/oh-my-codex/releases/latest">latest OMX release</a> for current changes.</p>
             </div>
           </div>
         </section>
@@ -929,17 +923,17 @@ omx update         # check npm and refresh setup</code></pre>
         <section id="release-notes" data-section>
           <h2><span class="anchor-link">#</span>Release Notes</h2>
           <div class="callout info">
-            <div class="callout-title">Quick Summary</div>
-            <p>Recent releases retire the legacy execution loops behind a uniform sunset-stub resolver, remove the MCP state writer tools, restore <code>omx autoresearch</code> and <code>omx autopilot</code> as canonical CLI commands, and de-duplicate Team wakes.</p>
+            <div class="callout-title">Release history</div>
+            <p>For updates beyond the historical entries below, see all <a href="https://github.com/Yeachan-Heo/oh-my-codex/releases">OMX releases</a> on GitHub.</p>
           </div>
           <!-- One mode-card per version with collapsible details -->
           <div class="mode-card tilt-3d-polish">
             <div class="mode-card__header tilt-3d-child">
-              <span class="mode-card__keyword">v0.22.34</span>
+              <span class="mode-card__keyword">v0.21.3</span>
               Team Wake De-duplication &amp; Scrollback Clamp
             </div>
             <details open>
-              <summary>View changes in v0.22.34</summary>
+              <summary>View changes in v0.21.3</summary>
               <ul style="list-style-type: disc;">
                 <li><strong>Duplicate Team wakes:</strong> Team no longer re-wakes on already-terminal projections; terminal projections are retired instead of lingering (#3608).</li>
                 <li><strong>Long responses lost from tmux scrollback:</strong> the detached leader scrollback clamp was 500 lines, so long sessions discarded multi-line assistant responses; the clamp is now 5000 lines.</li>
@@ -1350,7 +1344,7 @@ omx update         # check npm and refresh setup</code></pre>
               <ul style="list-style-type: disc;">
                 <li><strong>Setup:</strong> Added scope-aware setup (user and project).</li>
                 <li><strong>Routing:</strong> Added Spark worker routing via <code>--spark</code> and <code>--madmax-spark</code>.</li>
-                <li><strong>Cleanup:</strong> Consolidated the catalog by removing deprecated prompts and 25 skills.</li>
+                <li><strong>Cleanup:</strong> Consolidated the catalog by removing two deprecated prompts and nine deprecated skills.</li>
                 <li><strong>Logging:</strong> Added notifier verbosity levels.</li>
               </ul>
             </details>
@@ -1792,13 +1786,13 @@ omx team shutdown &lt;team-name&gt;</code></pre>
           <h2><span class="anchor-link">#</span>MCP Tools</h2>
           
           <h3>Servers</h3>
-          <p>Six first-party MCP servers ship with the plugin: <code>omx_state</code>, <code>omx_memory</code>, <code>omx_code_intel</code>, <code>omx_trace</code>, <code>omx_wiki</code>, and <code>omx_hermes</code>. They expose 43 configured tools in total.</p>
+          <p>The plugin ships declarations for <code>omx_state</code>, <code>omx_memory</code>, <code>omx_code_intel</code>, <code>omx_trace</code>, <code>omx_wiki</code>, and <code>omx_hermes</code>. Fresh setup uses MCP mode <code>none</code>. Use <code>omx setup --mcp compat</code> to opt in to first-party MCP compatibility. A rerun can reuse the saved mode for the same scope. See the <a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/omx-capabilities.lock.json">capabilities lockfile</a> for the configured tool inventory.</p>
 
           <h3>State &amp; Runtime</h3>
           <ul>
             <li><strong>State (read-only):</strong> <code>state_read</code>, <code>state_list_active</code>, <code>state_get_status</code>. The MCP state surface does not write: durable mutations go through the CLI, and legacy writer/team-mutation tool names are hard-deprecated and return an error.</li>
             <li><strong>Notepad:</strong> <code>notepad_read</code>, <code>notepad_write_priority</code>, <code>notepad_write_working</code>, <code>notepad_write_manual</code>, <code>notepad_prune</code>, <code>notepad_stats</code>.</li>
-            <li><strong>Project memory:</strong> <code>project_memory_read</code>, <code>project_memory_write</code>, <code>project_memory_add_note</code>, <code>project_memory_add_directive</code>.</li>
+            <li><strong>Project memory:</strong> <code>project_memory_read</code>, <code>project_memory_write</code>, <code>project_memory_add_note</code>, <code>project_memory_add_directive</code>, <code>project_memory_list_directives</code>, and <code>project_memory_remove_directive</code>. The CLI also supports <code>omx project-memory list-directives --json</code> and <code>omx project-memory remove-directive &lt;id&gt; --json</code>.</li>
             <li><strong>Trace:</strong> <code>trace_timeline</code>, <code>trace_summary</code>.</li>
           </ul>
 
@@ -1923,12 +1917,12 @@ omx --xhigh --madmax</code></pre>
               </thead>
               <tbody>
                 <tr><td><code>omx</code></td><td>Launch Codex CLI (HUD auto-attaches in tmux)</td></tr>
-                <tr><td><code>omx setup</code></td><td>Install skills, prompts, MCP servers, and AGENTS.md. Supports <code>--scope user|project</code>.</td></tr>
+                <tr><td><code>omx setup</code></td><td>Install or refresh OMX guidance and runtime configuration. Supports <code>--scope user|project</code>. Fresh setup defaults to MCP mode <code>none</code>. Use <code>--mcp compat</code> to opt in. A rerun can reuse the saved mode for the same scope.</td></tr>
                 <tr><td><code>omx agents-init .</code></td><td>Bootstrap lightweight <code>AGENTS.md</code> files for a repository or subtree.</td></tr>
                 <tr><td><code>omx doctor</code></td><td>Check installation health. Use <code>--team</code> for worker diagnostics.</td></tr>
                 <tr><td><code>omx ask &lt;provider&gt;</code></td><td>Directly query advisor (claude|gemini). Supports <code>--agent-prompt &lt;name&gt;</code>.</td></tr>
                 <tr><td><code>omx resume</code></td><td>Resume a previous interactive Codex session from the terminal.</td></tr>
-                <tr><td><code>omx explore</code></td><td>Default read-only exploration surface for shell-native repository inspection. May route through sparkshell when appropriate.</td></tr>
+                <tr><td><code>omx explore --help</code></td><td>Show migration guidance for the retired <code>omx explore</code> command. For routine repository lookups, use Codex's repository inspection tools.</td></tr>
                 <tr><td><code>omx sparkshell</code></td><td>Explicit shell-native inspection command with adaptive summaries and tmux pane capture support.</td></tr>
                 <tr><td><code>omx team</code></td><td>Spawn/status/resume/shutdown parallel worker panes in tmux.</td></tr>
                 <tr><td><code>omx ralph</code></td><td>Launch Codex with ralph persistence mode active.</td></tr>
@@ -1966,27 +1960,18 @@ omx --xhigh --madmax</code></pre>
             </table>
           </div>
 
-          <h3 id="cli-explore-examples">Explore, Sparkshell, and Resume</h3>
-          <p><code>omx explore</code> is intentionally read-only and shell-only. It is suited to quick repository discovery, while <code>omx resume</code> and <code>omx sparkshell</code> cover operator recovery and direct shell-native inspection.</p>
+          <h3 id="cli-explore-examples">Repository inspection, Sparkshell, and Resume</h3>
+          <p><code>omx explore</code> is retired. Use Codex's repository inspection tools for routine lookups. Use <code>omx sparkshell</code> for explicit shell inspection or tmux pane summaries, and <code>omx resume</code> to resume an interactive session.</p>
           <div class="code-block-wrapper">
             <div class="code-block-header"><span class="code-lang">BASH</span></div>
-            <pre><code># Read-only repository exploration
-omx explore --prompt "which files define team routing"
-omx explore --prompt-file prompts/explore-task.md
-
-# Resume interactive work
+            <pre><code># Resume interactive work
 omx resume
 
 # Direct sparkshell inspection
-omx sparkshell git --version
+omx sparkshell -- git --version
 omx sparkshell --tmux-pane %12 --tail-lines 400</code></pre>
           </div>
-          <div class="callout warning">
-            <div class="callout-title">Explore constraints</div>
-            <p><code>omx explore</code> does not promise full Codex tool parity. It stays read-only, shell-only, and blocks pipes, redirection, shell chaining, and path escapes outside the target repository.</p>
-          </div>
           <ul>
-            <li><code>omx explore</code> currently allowlists <code>rg</code>, <code>grep</code>, <code>ls</code>, <code>find</code>, <code>wc</code>, <code>cat</code>, <code>head</code>, <code>tail</code>, <code>pwd</code>, and <code>printf</code>.</li>
             <li><code>omx sparkshell</code> uses env-based model routing such as <code>OMX_SPARKSHELL_MODEL</code> and supports explicit tmux-pane summarization when requested.</li>
           </ul>
 
