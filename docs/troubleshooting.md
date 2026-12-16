@@ -113,7 +113,7 @@ post-filter contributions, tokens and native discovery totals. CLI selection
 and model consumption remain unknown. Compare reports for the same checkout
 and selectors, not token estimates.
 
-Warnings do not cause failure or repairs. An invalid selector or incomplete
+Warnings do not cause failure or repairs. A readable `.omx/setup-scope.json` with invalid JSON is reported as a `setup-invalid` warning and leaves setup fields unknown; unreadable inputs are errors. An invalid selector or incomplete
 inspection exits nonzero; links, nonregular files, invalid UTF-8 and files over
 4 MiB are refused. Review the JSON before attaching it to a bug report. Share
 that report rather than guidance files, session contents or environment dumps.
@@ -139,6 +139,8 @@ If an active-session or plugin-symlink safeguard skips the current AGENTS write 
 Setup refreshes generated AGENTS guidance only when the managed region still matches its recorded baseline and the `USER:OMX:POLICY` boundaries are well formed. Preview any decision without writing with `omx setup --scope <user|project> --dry-run`; inspect what Codex can discover with `omx guidance inspect --scope <user|project> --json`.
 
 Edit durable personal rules inside `<!-- USER:OMX:POLICY:START --> ... <!-- USER:OMX:POLICY:END -->` in standalone generated `AGENTS.md`, or outside `<!-- OMX:AGENTS:START --> ... <!-- OMX:AGENTS:END -->` in a merged file. Do not edit generated content inside the managed region. Existing projects can keep using inline policy blocks; no external policy file is required.
+
+For user scope, an optional operator-owned source at `$CODEX_HOME/omx/user-policy.md` is projected into one `<!-- OMX:USER-POLICY:PROJECTION:START --> ... <!-- OMX:USER-POLICY:PROJECTION:END -->` block in `$CODEX_HOME/AGENTS.md`. Edit only the source file and re-run setup to refresh the projection. Editing the projected copy is reported as a baseline conflict, and uninstall removes the projection while preserving the source file.
 
 If setup warns `Local edits detected inside the OMX-managed AGENTS.md region`, it leaves the file byte-for-byte unchanged, saves a sibling copy at `AGENTS.md.bak` (or the next `.bak.N`), and prints one recovery command. The command removes the scope baseline (`<scope>/.omx/agents-guidance.json`) and re-runs setup to refresh the generated region from that backup-protected state. To keep your local edit, copy it out of the `.bak` file into a policy block before running recovery, or restore the `.bak` file afterward. Uninstall also removes that baseline whenever it deletes or rewrites `AGENTS.md`, so a later setup starts from the retained user guidance instead of a stale digest.
 
