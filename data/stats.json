@@ -1,10 +1,10 @@
 {
-  "version": "0.28.10",
+  "version": "0.28.11",
   "prompts": 32,
   "skills": 25,
   "mcpServers": 6,
   "downloads": 64657,
-  "stars": 33986,
+  "stars": 33985,
   "forks": 2543,
-  "lastUpdated": "2026-12-24T21:48:52.044Z"
+  "lastUpdated": "2026-12-24T23:55:49.823Z"
 }
